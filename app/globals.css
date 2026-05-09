@@ -1,26 +1,435 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Medical Blue palette */
+  --color-medical: var(--medical);
+  --color-medical-light: var(--medical-light);
+  --color-medical-deep: var(--medical-deep);
+  /* Keep teal alias → now maps to medical blue */
+  --color-teal: var(--medical);
+  --color-teal-light: var(--medical-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --font-sans: "Segoe UI", "Be Vietnam Pro", Arial, sans-serif;
+  --font-heading: "Segoe UI", "Be Vietnam Pro", Arial, sans-serif;
+
+  /* ── Medical White Theme ──────────────────────── */
+  /* Medical Blue  #0284c7 ≈ sky-600 */
+  --medical:       oklch(0.55 0.16 232);
+  /* Sky light #e0f2fe */
+  --medical-light: oklch(0.95 0.04 225);
+  /* Deep blue #1d4ed8 */
+  --medical-deep:  oklch(0.47 0.22 262);
+  /* Keep gold for price badges */
+  --gold:          oklch(0.75 0.15 75);
+  --gold-light:    oklch(0.96 0.06 75);
+
+  /* shadcn system tokens */
+  --background:          oklch(1 0 0);                /* pure white */
+  --foreground:          oklch(0.14 0.04 250);        /* dark navy #0c1a2e */
+  --card:                oklch(1 0 0);
+  --card-foreground:     oklch(0.14 0.04 250);
+  --popover:             oklch(1 0 0);
+  --popover-foreground:  oklch(0.14 0.04 250);
+  --primary:             oklch(0.55 0.16 232);        /* medical blue */
+  --primary-foreground:  oklch(1 0 0);
+  --secondary:           oklch(0.96 0.02 225);        /* sky-50 */
+  --secondary-foreground: oklch(0.14 0.04 250);
+  --muted:               oklch(0.97 0.01 225);        /* very light sky */
+  --muted-foreground:    oklch(0.48 0.03 225);
+  --accent:              oklch(0.94 0.04 225);        /* sky-100 */
+  --accent-foreground:   oklch(0.14 0.04 250);
+  --destructive:         oklch(0.577 0.245 27.325);
+  --border:              oklch(0.91 0.04 225);        /* sky-200 #bae6fd */
+  --input:               oklch(0.91 0.04 225);
+  --ring:                oklch(0.55 0.16 232);
+  --radius: 0.75rem;
+  --sidebar:             oklch(0.97 0.01 225);
+  --sidebar-foreground:  oklch(0.14 0.04 250);
+  --sidebar-primary:     oklch(0.55 0.16 232);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent:      oklch(0.94 0.04 225);
+  --sidebar-accent-foreground: oklch(0.14 0.04 250);
+  --sidebar-border:      oklch(0.91 0.04 225);
+  --sidebar-ring:        oklch(0.55 0.16 232);
+}
+
+/* Dark mode — kept minimal for components that still use dark: prefix */
+.dark {
+  --background:          oklch(0.12 0.02 250);
+  --foreground:          oklch(0.95 0 0);
+  --card:                oklch(0.17 0.02 250);
+  --card-foreground:     oklch(0.95 0 0);
+  --popover:             oklch(0.17 0.02 250);
+  --popover-foreground:  oklch(0.95 0 0);
+  --primary:             oklch(0.63 0.16 232);
+  --primary-foreground:  oklch(0.1 0 0);
+  --secondary:           oklch(0.22 0.02 250);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted:               oklch(0.22 0.02 250);
+  --muted-foreground:    oklch(0.65 0.03 225);
+  --accent:              oklch(0.25 0.04 225);
+  --accent-foreground:   oklch(0.95 0 0);
+  --destructive:         oklch(0.704 0.191 22.216);
+  --border:              oklch(1 0 0 / 10%);
+  --input:               oklch(1 0 0 / 15%);
+  --ring:                oklch(0.63 0.16 232);
+  --sidebar:             oklch(0.17 0.02 250);
+  --sidebar-foreground:  oklch(0.95 0 0);
+  --sidebar-primary:     oklch(0.63 0.16 232);
+  --sidebar-primary-foreground: oklch(0.1 0 0);
+  --sidebar-accent:      oklch(0.25 0.04 225);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border:      oklch(1 0 0 / 10%);
+  --sidebar-ring:        oklch(0.63 0.16 232);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* ── Text gradients ───────────────────────────── */
+  .text-gradient-teal {
+    background: linear-gradient(135deg, oklch(0.55 0.16 232), oklch(0.47 0.22 262));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(135deg, oklch(0.75 0.15 75), oklch(0.65 0.18 60));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-medical {
+    background: linear-gradient(135deg, oklch(0.55 0.16 232), oklch(0.47 0.22 262));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Hero background — Medical White ─────────── */
+  .bg-gradient-hero {
+    background: linear-gradient(
+      160deg,
+      oklch(0.98 0.015 225) 0%,    /* sky-50  #f0f9ff  */
+      oklch(0.93 0.05 225) 45%,    /* sky-100 #e0f2fe  */
+      oklch(0.95 0.03 240) 100%    /* blue-50 #eff6ff  */
+    );
+  }
+
+  /* ── Primary button / icon gradient ──────────── */
+  .bg-gradient-teal {
+    background: linear-gradient(135deg, oklch(0.55 0.16 232), oklch(0.47 0.22 262));
+  }
+
+  /* ── Medical gradient (alias) ─────────────────── */
+  .bg-gradient-medical {
+    background: linear-gradient(135deg, oklch(0.55 0.16 232), oklch(0.47 0.22 262));
+  }
+
+  /* ── Section spacing ──────────────────────────── */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Blog article content styles ─────────────── */
+  .blog-content {
+    color: oklch(0.35 0.03 250);
+    line-height: 1.8;
+    font-size: 1.0625rem;
+  }
+
+  .blog-content h2 {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: oklch(0.2 0.04 250);
+    margin-top: 3rem;
+    margin-bottom: 1.1rem;
+    padding-left: 1.1rem;
+    border-left: 4px solid oklch(0.55 0.16 232);
+    scroll-margin-top: 5.5rem;
+    line-height: 1.35;
+  }
+
+  .blog-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: oklch(0.42 0.14 232);
+    margin-top: 2rem;
+    margin-bottom: 0.85rem;
+    scroll-margin-top: 5.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .blog-content h3::before {
+    content: "◆";
+    color: oklch(0.65 0.14 232);
+    font-size: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .blog-content h4 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: oklch(0.28 0.04 250);
+    margin-top: 1.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .blog-content p {
+    margin-bottom: 1.25rem;
+    line-height: 1.85;
+  }
+
+  /* Unordered lists — checkmark style */
+  .blog-content ul {
+    margin-bottom: 1.5rem;
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .blog-content ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: oklch(0.35 0.03 250);
+  }
+
+  .blog-content ul li::before {
+    content: "✓";
+    color: oklch(0.55 0.16 232);
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    line-height: 1.7;
+  }
+
+  /* Ordered lists — number badge */
+  .blog-content ol {
+    margin-bottom: 1.5rem;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: blog-counter;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .blog-content ol li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: oklch(0.35 0.03 250);
+    counter-increment: blog-counter;
+  }
+
+  .blog-content ol li::before {
+    content: counter(blog-counter);
+    min-width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, oklch(0.55 0.16 232), oklch(0.47 0.22 262));
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    line-height: 1;
+  }
+
+  /* Blockquote */
+  .blog-content blockquote {
+    position: relative;
+    margin: 2rem 0;
+    padding: 1.25rem 1.75rem 1.25rem 1.5rem;
+    background: oklch(0.97 0.03 225);
+    border-left: 4px solid oklch(0.65 0.14 232);
+    border-radius: 0 1rem 1rem 0;
+    font-style: italic;
+    color: oklch(0.38 0.04 250);
+    font-size: 1.05rem;
+  }
+
+  .blog-content blockquote::before {
+    content: '"';
+    position: absolute;
+    top: -0.5rem;
+    left: 0.75rem;
+    font-size: 4rem;
+    color: oklch(0.82 0.06 225);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  /* Inline strong/bold */
+  .blog-content strong {
+    font-weight: 700;
+    color: oklch(0.2 0.04 250);
+  }
+
+  /* Highlighted span */
+  .blog-content .highlight {
+    background: oklch(0.92 0.05 225);
+    color: oklch(0.38 0.12 232);
+    padding: 0.125rem 0.4rem;
+    border-radius: 0.3rem;
+    font-weight: 600;
+  }
+
+  /* Links */
+  .blog-content a {
+    color: oklch(0.55 0.16 232);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: oklch(0.75 0.1 225);
+    transition: color 0.15s;
+  }
+
+  .blog-content a:hover {
+    color: oklch(0.42 0.18 232);
+  }
+
+  /* Info box */
+  .blog-content .info-box {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: oklch(0.95 0.04 225);
+    border: 1px solid oklch(0.83 0.08 225);
+    border-radius: 1rem;
+  }
+
+  .blog-content .info-box p {
+    margin-bottom: 0;
+    color: oklch(0.35 0.1 232);
+  }
+
+  /* Warning box */
+  .blog-content .warning-box {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: oklch(0.97 0.04 80);
+    border: 1px solid oklch(0.88 0.1 80);
+    border-radius: 1rem;
+  }
+
+  .blog-content .warning-box p {
+    margin-bottom: 0;
+    color: oklch(0.42 0.12 65);
+  }
+
+  /* Tables */
+  .blog-content table {
+    width: 100%;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+    border-collapse: collapse;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .blog-content thead tr {
+    background: linear-gradient(135deg, oklch(0.55 0.16 232), oklch(0.47 0.22 262));
+    color: white;
+  }
+
+  .blog-content thead th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .blog-content tbody tr:nth-child(even) {
+    background: oklch(0.97 0.03 225);
+  }
+
+  .blog-content tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid oklch(0.93 0.03 225);
+    color: oklch(0.35 0.03 250);
+  }
+
+  /* Images */
+  .blog-content img {
+    width: 100%;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin: 1.5rem 0;
+  }
+
+  /* Horizontal rule */
+  .blog-content hr {
+    margin: 2.5rem 0;
+    border: none;
+    border-top: 2px solid oklch(0.93 0.03 225);
+  }
 }
